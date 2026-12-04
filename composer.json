@@ -38,7 +38,7 @@
         "friendsofphp/php-cs-fixer": "^3.94",
         "guzzlehttp/guzzle": "^7.8.2",
         "guzzlehttp/promises": "^2.0",
-        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan": "^2.1 <2.4",
         "phpunit/phpunit": "^12.5",
         "rector/rector": "^2.6.7",
         "softspring/cms-bundle": "^6.0@dev",
