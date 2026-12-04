@@ -21,7 +21,9 @@
                         {{ 'admin_medias.form.upload_requirements.title'|trans }}:
                         <em>
                             {% for attribute, value in form.vars.upload_requirements|filter((value, attribute) => attribute not in ['detectCorrupted']) %}
-                                {% if value is same as true or value is same as false %}
+                                {% if attribute == 'animation' %}
+                                    {{ ('admin_medias.form.upload_requirements.animation.'~value)|trans }}{% if not loop.last %},{% endif %}
+                                {% elseif value is same as true or value is same as false %}
                                     {{ ('admin_medias.form.upload_requirements.'~attribute~'.'~(value?'true':'false'))|trans }}{% if not loop.last %},{% endif %}
                                 {% elseif value is iterable %}
                                     {{ ('admin_medias.form.upload_requirements.'~attribute)|trans({'%value%': value|join(',') }) }}{% if not loop.last %},{% endif %}
