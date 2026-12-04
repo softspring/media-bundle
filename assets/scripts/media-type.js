@@ -1,5 +1,8 @@
-import {Modal} from 'bootstrap';
+import {getBootstrap} from './bootstrap.js';
 import {getAllowedMediaSelections, updateMediaVersionSelectorVisibility} from './media-selection.js';
+
+// Load Bootstrap now: the media widget uses its data API (data-bs-toggle).
+getBootstrap();
 
 window.addEventListener('load', (event) => {
     const mediaTypeModal = document.getElementById('mediaTypeModal');
@@ -272,7 +275,7 @@ window.addEventListener('load', (event) => {
         }
 
         // hides modal
-        Modal.getInstance(mediaTypeModal).hide();
+        getBootstrap().then(({Modal}) => Modal.getInstance(mediaTypeModal).hide());
 
         mediaInputWidget.querySelector('[data-media-type-clean]').classList.remove('disabled');
         let selectVersion = mediaInputWidget.querySelector('[data-media-type-select-version]');
