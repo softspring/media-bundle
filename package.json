@@ -3,7 +3,7 @@
     "license": "MIT",
     "version": "6.0.0-dev",
     "devDependencies": {
-        "sass": "^1.77.8"
+        "sass": "^2.1.0"
     },
     "symfony": {
         "importmap": {
